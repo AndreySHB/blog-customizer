@@ -2,8 +2,8 @@
 	position: fixed;
 	left: 0;
 	width: 616px;
-	height: 100%;
-	overflow: scroll;
+	height: 100vh;
+	overflow: hidden;
 	transform: translate(-616px);
 	transition: transform 0.5s ease;
 }
@@ -25,8 +25,28 @@
 	border-right: 1px solid #000000;
 }
 
+.formSection {
+	margin-bottom: 50px;
+	font-family: Open Sans, sans-serif;
+	font-weight: 800;
+	font-size: 12px;
+	line-height: 100%;
+	text-transform: uppercase;
+}
+
 .bottomContainer {
 	display: flex;
 	justify-content: space-between;
 	margin-top: auto;
+}
+
+.title {
+	margin-bottom: 50px;
+	font-family: Open Sans, sans-serif;
+	font-weight: 800;
+	font-size: 31px;
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: left;
+	text-transform: uppercase;
 }
