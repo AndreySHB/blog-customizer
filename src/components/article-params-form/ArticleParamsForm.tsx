@@ -1,6 +1,6 @@
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
-import { useRef, useState } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { useOutsideClickClose } from 'src/ui/select/hooks/useOutsideClickClose';
 import { Select } from 'src/ui/select';
 import { RadioGroup } from 'src/ui/radio-group';
@@ -51,42 +51,16 @@ export const ArticleParamsForm = ({
 		},
 	});
 
-	const handleFontFamilyChange = (option: (typeof fontFamilyOptions)[0]) => {
-		setFormState({
-			...formState,
-			fontFamilyOption: option,
-		});
-	};
-
-	const handleFontSizeChange = (option: (typeof fontSizeOptions)[0]) => {
-		setFormState({
-			...formState,
-			fontSizeOption: option,
-		});
-	};
-
-	const handleFontColorChange = (option: (typeof fontColors)[0]) => {
-		setFormState({
-			...formState,
-			fontColor: option,
-		});
-	};
-
-	const handleBackgroundColorChange = (
-		option: (typeof backgroundColors)[0]
-	) => {
-		setFormState({
-			...formState,
-			backgroundColor: option,
-		});
-	};
-
-	const handleContentWidthChange = (option: (typeof contentWidthArr)[0]) => {
-		setFormState({
-			...formState,
-			contentWidth: option,
-		});
-	};
+	const createChangeHandler = useCallback(
+		<K extends keyof ArticleStateType>(key: K) =>
+			(selectedOption: ArticleStateType[K]) => {
+				setFormState((prev) => ({
+					...prev,
+					[key]: selectedOption,
+				}));
+			},
+		[]
+	);
 
 	const handleFormSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -96,6 +70,7 @@ export const ArticleParamsForm = ({
 
 	const handleFormReset = () => {
 		setFormState(defaultArticleState);
+		onArticleStateChange(defaultArticleState);
 	};
 
 	return (
@@ -113,7 +88,7 @@ export const ArticleParamsForm = ({
 					<div className={styles.formSection}>
 						<Select
 							selected={formState.fontFamilyOption}
-							onChange={handleFontFamilyChange}
+							onChange={createChangeHandler('fontFamilyOption')}
 							options={fontFamilyOptions}
 							title='ШРИФТ'
 						/>
@@ -124,7 +99,7 @@ export const ArticleParamsForm = ({
 							name='fontSize'
 							options={fontSizeOptions}
 							selected={formState.fontSizeOption}
-							onChange={handleFontSizeChange}
+							onChange={createChangeHandler('fontSizeOption')}
 							title='РАЗМЕР ШРИФТА'
 						/>
 					</div>
@@ -132,7 +107,7 @@ export const ArticleParamsForm = ({
 					<div className={styles.formSection}>
 						<Select
 							selected={formState.fontColor}
-							onChange={handleFontColorChange}
+							onChange={createChangeHandler('fontColor')}
 							options={fontColors}
 							title='ЦВЕТ ШРИФТА'
 						/>
@@ -143,7 +118,7 @@ export const ArticleParamsForm = ({
 					<div className={styles.formSection}>
 						<Select
 							selected={formState.backgroundColor}
-							onChange={handleBackgroundColorChange}
+							onChange={createChangeHandler('backgroundColor')}
 							options={backgroundColors}
 							title='ЦВЕТ ФОНА'
 						/>
@@ -152,7 +127,7 @@ export const ArticleParamsForm = ({
 					<div className={styles.formSection}>
 						<Select
 							selected={formState.contentWidth}
-							onChange={handleContentWidthChange}
+							onChange={createChangeHandler('contentWidth')}
 							options={contentWidthArr}
 							title='ШИРИНА КОНТЕНТА'
 						/>
